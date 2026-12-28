@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ClientFlow | Client Management</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="authView" class="auth-wrap">
+    <div class="auth-card">
+      <div class="brand-mark">C</div><h1>ClientFlow</h1><p class="muted">Manage relationships. Grow your business.</p>
+      <div class="tabs"><button id="loginTab" class="tab active">Login</button><button id="registerTab" class="tab">Create account</button></div>
+      <form id="authForm">
+        <input id="name" placeholder="Your name" autocomplete="name" hidden>
+        <input id="email" type="email" placeholder="Email address" required autocomplete="email">
+        <input id="password" type="password" placeholder="Password (min. 6 characters)" required autocomplete="current-password">
+        <button class="primary full" type="submit" id="authSubmit">Login</button>
+      </form><p id="authMessage" class="message"></p>
+    </div>
+  </div>
+
+  <div id="appView" class="app" hidden>
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark small">C</span><span>ClientFlow</span></div>
+      <div class="nav-label">WORKSPACE</div>
+      <button class="nav active" data-page="dashboard">▦ <span>Dashboard</span></button>
+      <button class="nav" data-page="clients">♙ <span>Clients</span></button>
+      <button class="nav" data-page="tasks">✓ <span>Tasks & Follow-ups</span></button>
+      <div class="sidebar-bottom"><div class="user-chip"><div class="avatar" id="avatar">U</div><div><b id="userName">User</b><small>Workspace account</small></div></div><button id="logoutBtn" class="logout">↪ Sign out</button></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div><div class="eyebrow">CLIENT RELATIONSHIP WORKSPACE</div><h2 id="pageTitle">Dashboard</h2></div><button class="primary" id="quickAdd">＋ Add client</button></header>
+      <section id="dashboardPage" class="page">
+        <div class="welcome"><div><span class="eyebrow light">YOUR BUSINESS AT A GLANCE</span><h1>Build stronger<br>client relationships.</h1><p>Keep every contact and follow-up in one organized place.</p></div><div class="welcome-icon">✦</div></div>
+        <div class="stats">
+          <article class="stat-card"><span>Total clients</span><strong id="totalClients">0</strong><small>All saved contacts</small></article>
+          <article class="stat-card"><span>Active clients</span><strong id="activeClients">0</strong><small>Current relationships</small></article>
+          <article class="stat-card"><span>Potential leads</span><strong id="leadClients">0</strong><small>Opportunities to follow up</small></article>
+          <article class="stat-card"><span>Open tasks</span><strong id="openTasks">0</strong><small>Pending and in progress</small></article>
+        </div>
+        <div class="panel"><div class="panel-head"><div><h3>Recent clients</h3><p>Your latest client records</p></div><button class="text-btn" data-goto="clients">View all →</button></div><div id="recentClients" class="table-wrap"></div></div>
+      </section>
+      <section id="clientsPage" class="page" hidden>
+        <div class="toolbar"><div><h3>Client directory</h3><p>Store and manage your client information.</p></div><button class="primary" id="addClientBtn">＋ New client</button></div>
+        <div class="filters"><input id="clientSearch" placeholder="Search name, company, email or phone..."><select id="statusFilter"><option value="">All statuses</option><option>Lead</option><option>Active</option><option>Inactive</option></select></div>
+        <div class="panel"><div id="clientsTable" class="table-wrap"></div></div>
+      </section>
+      <section id="tasksPage" class="page" hidden>
+        <div class="toolbar"><div><h3>Tasks & follow-ups</h3><p>Never miss an important client action.</p></div><button class="primary" id="addTaskBtn">＋ New task</button></div>
+        <div class="panel"><div id="tasksList"></div></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="clientDialog" class="modal"><form id="clientForm" method="dialog">
+    <div class="modal-head"><div><h3 id="clientModalTitle">Add new client</h3><p>Enter the client's contact details.</p></div><button type="button" class="close" data-close="clientDialog">×</button></div>
+    <input id="clientId" type="hidden"><label>Client name *</label><input id="clientName" required placeholder="e.g. Alex Morgan">
+    <div class="form-grid"><div><label>Company</label><input id="company" placeholder="Company name"></div><div><label>Category</label><input id="category" placeholder="e.g. Retail"></div></div>
+    <div class="form-grid"><div><label>Email</label><input id="clientEmail" type="email" placeholder="name@example.com"></div><div><label>Phone</label><input id="phone" placeholder="+880..."></div></div>
+    <label>Status</label><select id="clientStatus"><option>Lead</option><option>Active</option><option>Inactive</option></select>
+    <label>Notes</label><textarea id="notes" rows="3" placeholder="Additional information..."></textarea>
+    <div class="modal-actions"><button type="button" class="secondary" data-close="clientDialog">Cancel</button><button class="primary" type="submit">Save client</button></div>
+  </form></dialog>
+
+  <dialog id="taskDialog" class="modal"><form id="taskForm" method="dialog">
+    <div class="modal-head"><div><h3>New follow-up task</h3><p>Assign a task to a client.</p></div><button type="button" class="close" data-close="taskDialog">×</button></div>
+    <label>Task title *</label><input id="taskTitle" required placeholder="e.g. Call client about proposal">
+    <label>Related client</label><select id="taskClient"><option value="">No client selected</option></select>
+    <label>Due date</label><input id="dueDate" type="date">
+    <label>Status</label><select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+    <label>Description</label><textarea id="taskDescription" rows="3" placeholder="Task details..."></textarea>
+    <div class="modal-actions"><button type="button" class="secondary" data-close="taskDialog">Cancel</button><button class="primary" type="submit">Save task</button></div>
+  </form></dialog>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body></html>
